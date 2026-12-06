@@ -213,6 +213,14 @@
     .chip{font-size:0;height:6px;padding:0;border-left:none;background:var(--c);border-radius:3px;margin-top:2px}
     .chip.past{background:#000;box-shadow:inset 0 0 0 1px var(--c)}
     .cal.wkv .dow{display:none}.grid.wk{grid-template-columns:1fr}
+    .grid.wk .day{min-height:0;display:grid;grid-template-columns:50px minmax(0,1fr);gap:8px;align-items:start;padding:6px 8px;border-right:none}
+    .grid.wk .day.out{display:none}
+    .grid.wk .wd{text-align:center;line-height:1.15}
+    .grid.wk .wd .num{display:block;margin:0 auto}
+    .grid.wk .wd .muted{display:none}
+    .grid.wk .wdn{display:block;font-size:.58rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+    .grid.wk .we{min-height:22px}
+    .grid.wk .wev{margin-top:0;margin-bottom:4px;padding:4px 8px;font-size:.74rem}
     .grid.wk .chip{font-size:.72rem;height:auto;padding:2px 6px;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
     .grid.wk .chip.past{background:color-mix(in srgb,var(--c) 14%,#000)}
     .chip .sd{display:none}
@@ -651,7 +659,8 @@
   }
   /* ===== vistas, arrastrar, resumen ===== */
   .tools .seg button{padding:7px 12px;font-size:.75rem}
-  .grid.wk .day{min-height:300px}
+  @media(min-width:861px){.grid.wk .day{min-height:300px}}
+  .wdn{display:none}
   .ygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding:16px}
   .ym h4{font-weight:500;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;cursor:pointer;color:var(--accent)}
   .ymg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:.66rem}
@@ -1598,7 +1607,7 @@ function renderWeek(){
   for(let i=0;i<7;i++){
     const date=addDays(wk,i), dn=+date.slice(8);
     if(date<c.start||date>c.end){ h+=`<div class="day out"><span class="num">${dn}</span></div>`; continue; }
-    h+=`<div class="day${date===today?" today":""}${i>=5?" weekend":""}" data-date="${date}"><span class="num">${dn}</span> <span class="muted" style="font-size:.66rem">${SHORT[+date.slice(5,7)-1]}</span>${weekChips(eventsOn(date))}</div>`;
+    h+=`<div class="day${date===today?" today":""}${i>=5?" weekend":""}" data-date="${date}"><div class="wd"><span class="wdn">${WD[wdOf(date)].slice(0,3)}</span><span class="num">${dn}</span> <span class="muted" style="font-size:.66rem">${SHORT[+date.slice(5,7)-1]}</span></div><div class="we">${weekChips(eventsOn(date))}</div></div>`;
   }
   dmSyncCss(); $("grid").innerHTML=h;
   $("monthTitle").textContent=`${fmt(wk)} – ${fmt(addDays(wk,6))} ${addDays(wk,6).slice(0,4)}`;
